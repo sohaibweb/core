@@ -62,8 +62,11 @@ class Plant:
         self._stats.print_stats()
 
     @staticmethod
-    def is_older_than_year(days: int) -> bool:
-        return days > 365
+    def is_older_than_year(days: int) -> None:
+        if days > 365:
+            print(f"Is {days} days more than a year? -> True")
+        else:
+            print(f"Is {days} days more than a year? -> False")
 
     @classmethod
     def create_anonymous(cls) -> "Plant":
@@ -79,6 +82,7 @@ class Flower(Plant):
 
     def bloom(self) -> None:
         self.is_blooming = True
+        self._height = round(self._height + 7.2, 1)
 
     def show(self) -> None:
         super().show()
@@ -150,6 +154,14 @@ class Seed(Flower):
         super().bloom()
         self.seeds = 42
 
+    def grow(self):
+        super().grow()
+        self._height = round(self._height + 22., 1)
+
+    def age(self):
+        super().age()
+        self._age_days += 19
+
     def show(self) -> None:
         super().show()
         print(f"Seeds: {self.seeds}")
@@ -163,11 +175,8 @@ def display_stats(plant: Plant) -> None:
 if __name__ == "__main__":
     print("=== Garden statistics ===")
     print("=== Check year-old")
-    year_old = 30
-    if not Plant.is_older_than_year(year_old):
-        print(f"Is {year_old} days more than a year? -> False")
-    else:
-        print(f"Is {year_old} days more than a year? -> True")
+    Plant.is_older_than_year(365)
+    Plant.is_older_than_year(400)
 
     print()
 
@@ -176,8 +185,7 @@ if __name__ == "__main__":
     flower.show()
     display_stats(flower)
     print("[asking the rose to grow and bloom]")
-    for i in range(0, 10):
-        flower.grow()
+    flower.grow()
     flower.bloom()
     flower.show()
     display_stats(flower)
@@ -198,9 +206,8 @@ if __name__ == "__main__":
     seed = Seed("yellow", "Sunflower", 80.0, 45)
     seed.show()
     print(f"[make {seed.name} grow, age and bloom]")
-    for i in range(0, 20):
-        seed.grow()
-        seed.age()
+    seed.grow()
+    seed.age()
     seed.bloom()
     seed.show()
     display_stats(seed)

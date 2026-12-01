@@ -37,8 +37,8 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, color: str, name: str
-                 ,height: float, age: int) -> None:
+    def __init__(self, color: str, name: str,
+                 height: float, age: int) -> None:
         super().__init__(name, height, age)
         self.color = color
         self.is_blooming = False
@@ -80,7 +80,6 @@ class Vegetable(Plant):
     def grow(self) -> None:
         super().grow()
         self._height = round(self._height + 1.3, 1)
-        self.nutritional_value += 1
 
     def age(self) -> None:
         super().age()
