@@ -5,4 +5,3 @@ def ft_plant_age():
         print("Plant is ready to harvest!")
     else:
         print("Plant needs more time to grow.")
-ft_plant_age()
